@@ -1,0 +1,75 @@
+/* Navbar */
+.navbar {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.8rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Logo */
+.logo img {
+  height: 50px;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.nav-buttons {
+  display: flex;
+  gap: 10px; /* keeps them side by side with spacing */
+  flex-wrap: wrap; /* allows wrapping if screen is too small */
+}
+
+.btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap; /* keeps text on one line */
+}
+
+.btn-outline {
+  border: 1px solid white;
+  color: white;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #1a2a6c;
+}
+
+.btn-primary {
+  background: #0d6efd;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #0b5ed7;
+}
+
+/* Responsive (no stacking, just wrap if too narrow) */
+@media (max-width: 576px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-buttons {
+    justify-content: center;
+    margin-top: 10px;
+  }
+}

@@ -1,0 +1,118 @@
+<div class="auth-container">
+  <h2>Inscription</h2>
+  <form (ngSubmit)="onSignup()" #signupForm="ngForm" novalidate>
+
+    <!-- Nom -->
+    <div class="form-group">
+      <label for="nom">Nom</label>
+      <input 
+        type="text" 
+        id="nom" 
+        required 
+        pattern="[a-zA-ZÀ-ÿ\s]+" 
+        title="Nom ne peut contenir que des lettres"
+        [(ngModel)]="nom" 
+        name="nom" 
+        #nomCtrl="ngModel">
+      <div class="error" *ngIf="nomCtrl.invalid && (nomCtrl.dirty || nomCtrl.touched)">
+        Nom invalide (lettres uniquement)
+      </div>
+    </div>
+
+    <!-- Prénom -->
+    <div class="form-group">
+      <label for="prenom">Prénom</label>
+      <input 
+        type="text" 
+        id="prenom" 
+        required 
+        pattern="[a-zA-ZÀ-ÿ\s]+" 
+        title="Prénom ne peut contenir que des lettres"
+        [(ngModel)]="prenom" 
+        name="prenom" 
+        #prenomCtrl="ngModel">
+      <div class="error" *ngIf="prenomCtrl.invalid && (prenomCtrl.dirty || prenomCtrl.touched)">
+        Prénom invalide (lettres uniquement)
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="mail">Email</label>
+      <input 
+        type="email" 
+        id="mail" 
+        required 
+        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+        title="Exemple : example&#64;example.com"
+        [(ngModel)]="mail" 
+        name="mail"
+        #mailCtrl="ngModel">
+      <div class="error" *ngIf="mailCtrl.invalid && (mailCtrl.dirty || mailCtrl.touched)">
+        Email invalide (exemple : example&#64;example.com)
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="form-group">
+      <label for="tel">Téléphone</label>
+      <input 
+        type="tel" 
+        id="tel" 
+        required 
+        pattern="[0-9]{8}" 
+        title="Doit contenir exactement 8 chiffres"
+        [(ngModel)]="tel" 
+        name="tel" 
+        #telCtrl="ngModel">
+      <div class="error" *ngIf="telCtrl.invalid && (telCtrl.dirty || telCtrl.touched)">
+        Téléphone invalide (8 chiffres)
+      </div>
+    </div>
+
+    <!-- Numéro de compte -->
+    <div class="form-group">
+      <label for="numcomp">Numéro de compte</label>
+      <input 
+        type="text" 
+        id="numcomp" 
+        required 
+        pattern="[0-9]{8}" 
+        title="Doit contenir exactement 8 chiffres"
+        [(ngModel)]="numcomp" 
+        name="numcomp"
+        #numcompCtrl="ngModel">
+      <div class="error" *ngIf="numcompCtrl.invalid && (numcompCtrl.dirty || numcompCtrl.touched)">
+        Numéro de compte invalide (8 chiffres)
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="form-group">
+      <label for="pw">Mot de passe</label>
+      <input 
+        type="password" 
+        id="pw" 
+        required 
+        minlength="6" 
+        [(ngModel)]="pw" 
+        name="pw" 
+        #pwCtrl="ngModel"
+        (input)="passwordStrengthLabel = checkPasswordStrength(pw)">
+      <div class="strength-indicator" [ngClass]="passwordStrengthLabel.toLowerCase().replace(' ', '-')">
+        {{ passwordStrengthLabel }}
+      </div>
+      <div class="error" *ngIf="pwCtrl.invalid && (pwCtrl.dirty || pwCtrl.touched)">
+        Le mot de passe doit contenir au moins 6 caractères
+      </div>
+    </div>
+
+    <!-- Submit button -->
+    <button type="submit" [disabled]="signupForm.invalid">S'inscrire</button>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">{{ success }}</p>
+  </form>
+
+  <p>Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
+</div>

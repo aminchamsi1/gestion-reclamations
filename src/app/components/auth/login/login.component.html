@@ -1,0 +1,46 @@
+<form #loginForm="ngForm" (ngSubmit)="onLogin()" novalidate>
+  <!-- Email -->
+  <input
+    type="email"
+    [(ngModel)]="mail"
+    name="mail"
+    placeholder="Email"
+    required
+    email
+    #mailCtrl="ngModel"
+  />
+  <p *ngIf="mailCtrl.invalid && mailCtrl.touched">
+    <small *ngIf="mailCtrl.errors?.['required']">Email is required</small>
+    <small *ngIf="mailCtrl.errors?.['email']">Invalid email format</small>
+  </p>
+
+  <!-- Password -->
+  <input
+    type="password"
+    [(ngModel)]="pw"
+    name="pw"
+    placeholder="Password"
+    required
+    minlength="6"
+    #pwCtrl="ngModel"
+  />
+  <p *ngIf="pwCtrl.invalid && pwCtrl.touched">
+    <small *ngIf="pwCtrl.errors?.['required']">Password is required</small>
+    <small *ngIf="pwCtrl.errors?.['minlength']">Password must be at least 6 characters</small>
+  </p>
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>
+
+<a routerLink="/signup">No account? Sign up</a>
+
+<!-- Custom Popup Modal -->
+<div class="modal-backdrop" *ngIf="showErrorPopup">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <h3>Login Failed</h3>
+      <p>{{ error }}</p>
+      <button class="btn" (click)="closePopup()">OK</button>
+    </div>
+  </div>
+</div>

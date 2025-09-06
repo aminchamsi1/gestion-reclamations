@@ -1,0 +1,62 @@
+.auth-container {
+  width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f7f7f7;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    &:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+  }
+
+  .strength-indicator {
+    margin-top: 5px;
+    font-weight: 600;
+
+    &.very-weak { color: #ff4d4f; }
+    &.weak { color: #ff7a45; }
+    &.medium { color: #faad14; }
+    &.strong { color: #52c41a; }
+    &.very-strong { color: #237804; }
+  }
+
+  .error { color: #ff4d4f; margin-top: 10px; font-weight: 600; }
+  .success { color: #52c41a; margin-top: 10px; font-weight: 600; }
+
+  p { text-align: center; margin-top: 15px; }
+}

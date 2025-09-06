@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <h2>My Complaints</h2>
+
+  <button class="btn btn-success mb-3" (click)="openAddForm()">+ Add Complaint</button>
+
+  <table class="table table-striped" *ngIf="!loading && reclamations.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Subject</th>
+        <th>Service</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of reclamations">
+        <td>{{ r.idR }}</td>
+        <td>{{ r.objet }}</td>
+        <td>{{ r.service }}</td>
+        <td>
+          <span class="state" [ngClass]="'state-' + r.state.toLowerCase()">
+            {{ r.state }}
+          </span>
+        </td>
+        <td>{{ r.datecrea | date:'short' }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm me-1" (click)="openEditForm(r)">✏️</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteReclamation(r.idR)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && reclamations.length === 0" class="alert alert-info">
+    You have no complaints.
+  </div>
+
+  <!-- Form Modal -->
+  <div *ngIf="showForm" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-content p-3">
+        <h4>{{ formMode === 'add' ? 'Add Complaint' : 'Edit Complaint' }}</h4>
+        <form [formGroup]="reclamationForm" (ngSubmit)="submitForm()">
+          <div class="mb-3">
+            <label>Subject</label>
+            <input type="text" class="form-control" formControlName="objet">
+          </div>
+          <div class="mb-3">
+            <label>Service</label>
+            <select class="form-control" formControlName="service">
+              <option value="" disabled selected>-- Select a service --</option>
+              <option value="Bank Account">Bank Account</option>
+              <option value="Bank Card">Bank Card</option>
+              <option value="Loan">Loan</option>
+              <option value="Insurance">Insurance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary me-2">{{ formMode === 'add' ? 'Add' : 'Update' }}</button>
+          <button type="button" class="btn btn-secondary" (click)="showForm=false">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
